@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syndes</title>
+<meta name="claude:search" content="Syndes es un mercado mayorista B2B para Latinoamérica donde compradores buscan productos y proveedores por categoría y país, ven precios por volumen y pedido mínimo, y envían solicitudes de cotización. Se puede crear una cuenta e iniciar sesión como comprador o como vendedor, y cada rol tiene su propio panel: el comprador recibe y acepta cotizaciones, el vendedor publica productos y responde solicitudes. Comprador y proveedor conversan en un chat con bandeja de conversaciones, mensajes y cotizaciones dentro del hilo. Diseño blanco, negro y rojo con una ilustración de puerto con contenedores. Similar a un portal de comercio al por mayor."> 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mut:light-dark(#5c5c5c,#a4a4a4);--line:light-dark(#e2e2e2,#2b2b2b);--soft:light-dark(#f3f3f3,#181818);--red:#e4002b;--redk:light-dark(#b80023,#ff4d6a);--sky1:light-dark(#f4f4f4,#1a1a1a);--sky2:light-dark(#fff,#0e0e0e);--far:light-dark(#d9d9d9,#2a2a2a);--mid:light-dark(#bdbdbd,#3a3a3a);--sea:light-dark(#1c1c1c,#050505)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:18px;line-height:1.2}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;border-radius:0;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.btn:hover{filter:brightness(1.1)}
+input,select,textarea{min-height:44px;border:2px solid var(--line);background:var(--bg);padding:8px 12px;border-radius:0;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.meta{font-size:13px;color:var(--mut)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:4px solid var(--ink)}
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-stretch:125%;font-size:26px;letter-spacing:-.5px}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:0;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;padding:10px 10px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--red)}
+.acct{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who{font-size:14px;line-height:1.2;text-align:right}
+.who b{display:block;font-size:15px}
+@media(max-width:1360px){.acct .opt{display:none}}@media(min-width:1241px){.top{flex-wrap:nowrap}}
+@media(max-width:600px){.acct .btn{min-height:40px;padding:0 12px;font-size:14px}.logo{font-size:22px}.top{gap:10px}}@media(max-width:1240px){nav{order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}.acct{margin-left:auto}.who{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:18px;color:var(--mut);margin-top:16px;max-width:52ch}
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto auto;margin-top:28px;border:3px solid var(--ink)}
+.search input,.search select{border:0;min-height:52px}
+.search select{border-left:2px solid var(--line);width:auto;max-width:190px}
+.search .btn{min-height:52px;border:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px;color:var(--mut);align-items:center}
+.tags button{border:1px solid var(--line);background:var(--soft);padding:6px 12px;min-height:36px}
+.tags button:hover{border-color:var(--ink)}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.search{grid-template-columns:minmax(0,1fr) auto}.search select{display:none}}
+
+.roles{background:var(--red);color:#fff}
+.roles .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.roles h3{font-size:22px;margin-bottom:8px}
+.roles p{opacity:.92;max-width:44ch}
+.roles a{display:inline-block;margin-top:14px;font-weight:700;text-underline-offset:4px}
+
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:28px;border-top:2px solid var(--ink);border-left:1px solid var(--line)}
+.cat{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);padding:18px 14px;text-align:left;display:grid;gap:10px;min-height:130px;align-content:start}
+.cat svg{width:44px;height:44px}
+.cat b{font-size:15px;line-height:1.25}
+.cat span{font-size:13px;color:var(--mut)}
+.cat:hover,.cat[aria-pressed=true]{background:var(--soft)}
+.cat[aria-pressed=true]{box-shadow:inset 0 -4px 0 var(--red)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.head p{color:var(--mut);max-width:60ch;margin-top:10px}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;flex:1 1 300px}
+.chips button{flex:none;border:2px solid var(--line);background:var(--bg);padding:0 14px;min-height:40px;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:14px;color:var(--mut);margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:16px}
+.card{border:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg)}
+.pic{background:var(--soft);aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+.pic svg{width:46%;height:auto}
+.pic .flag{position:absolute;left:10px;top:10px;background:var(--bg);font-size:13px;padding:3px 8px;font-weight:600}
+.pic .new{position:absolute;right:10px;top:10px;background:var(--red);color:#fff;font-size:13px;padding:3px 8px;font-weight:700}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:16px;font-weight:700;font-stretch:100%}
+.price{font-size:22px;font-weight:800;font-stretch:112%}
+.price small{font-size:13px;font-weight:500;color:var(--mut);font-stretch:100%}
+.sup{font-size:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.ver{color:var(--redk);font-weight:700;font-size:13px;display:inline-flex;gap:4px;align-items:center}
+.card .btn{width:100%;justify-content:center;margin-top:8px}
+.empty{padding:32px;border:2px dashed var(--line);text-align:center;color:var(--mut);grid-column:1/-1}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:32px;border-top:4px solid var(--ink)}
+.step{padding:20px 20px 8px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}
+.step .n{font-size:56px;font-weight:800;font-stretch:125%;line-height:.9;color:var(--red)}
+.step p{color:var(--mut);margin-top:6px;font-size:15px}
+
+.dark{background:var(--ink);color:var(--bg)}
+.dark .head p,.dark .meta{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.sups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:2px;margin-top:28px;background:color-mix(in srgb,var(--bg) 18%,var(--ink))}
+.sp{background:var(--ink);padding:22px;display:grid;gap:10px;align-content:start}
+.av{width:52px;height:52px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;font-stretch:125%;flex:none}
+.row{display:flex;gap:14px;align-items:center}
+.sp h3{font-size:18px}
+.sp .stats{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.sp .stats b{display:block;font-size:22px;font-stretch:112%}
+.sp .ver,.dark .ver{color:#ff6b84}
+.sp button{justify-self:start;background:transparent;border:2px solid var(--bg);color:var(--bg);min-height:44px;padding:0 16px;font-weight:700}
+.sp button:hover{background:var(--bg);color:var(--ink)}
+
+.bars{display:grid;gap:10px;margin-top:28px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--ink)}
+.bar:first-child i{background:var(--red)}
+.bar b{text-align:right;font-stretch:112%}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+
+.rfq{background:var(--soft)}
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+form.f .full{grid-column:1/-1}
+@media(max-width:600px){form.f{grid-template-columns:minmax(0,1fr)}}
+.list{margin-top:20px;display:grid;gap:10px}
+.req{background:var(--bg);border-left:4px solid var(--red);padding:12px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.req b{font-size:15px}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:36px;padding:0 4px}
+.perks{display:grid;gap:18px;margin-top:24px}
+.perks>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.perks svg{width:28px;height:28px}
+.perks p{color:var(--mut);font-size:15px}
+.gate{background:var(--bg);border:2px solid var(--ink);padding:18px;display:grid;gap:12px;margin-top:20px}
+.gate .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* auth */
+.auth{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:calc(100vh - 80px)}
+.auth .side{background:var(--red);color:#fff;display:grid;align-content:space-between;gap:32px}
+.auth .side p{opacity:.92;max-width:42ch;margin-top:14px;font-size:17px}
+.auth .side ul{list-style:none;padding:0;margin:0;display:grid;gap:14px;font-size:15px}
+.auth .side li{border-top:2px solid rgb(255 255 255/.4);padding-top:12px}
+.auth .side li b{display:block;font-size:18px}
+.auth .main{max-width:620px;width:100%}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:24px}
+.tabs button{background:none;border:0;padding:12px 18px;min-height:48px;font-weight:700;font-size:17px;color:var(--mut);margin-bottom:-2px;border-bottom:4px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.rolepick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rolepick label{border:2px solid var(--line);padding:16px;cursor:pointer;display:grid;gap:4px;align-content:start;font-weight:500}
+.rolepick label b{font-size:18px;font-stretch:112%}
+.rolepick input{position:absolute;opacity:0;width:1px;height:1px}
+.rolepick label:has(input:checked){border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.rolepick label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.rolepick svg{width:36px;height:36px;margin-bottom:6px}
+.err{color:var(--redk);font-weight:600;font-size:15px;min-height:1px}
+.demo{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.demo .acts{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:860px){.auth{grid-template-columns:minmax(0,1fr);min-height:0}.auth .side ul{display:none}}
+@media(max-width:460px){.rolepick{grid-template-columns:minmax(0,1fr)}}
+
+/* panels */
+.phead .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end}
+.chip{display:inline-block;background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:4px 10px;margin-bottom:14px}
+.phead .acts{display:flex;gap:8px;flex-wrap:wrap}
+.phead .btn.ghost{color:var(--bg);border-color:var(--bg)}
+.phead .btn.inv{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--ink)}
+.kpi{padding:22px 16px 22px 0;border-right:1px solid var(--line)}
+.kpi:last-child{border:0}
+.kpi b{display:block;font-size:clamp(36px,5vw,56px);font-weight:800;font-stretch:125%;line-height:1}
+.kpi.hot b{color:var(--red)}
+.kpi span{font-size:14px;color:var(--mut)}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi{border-right:0;border-bottom:1px solid var(--line)}}
+.box{border:1px solid var(--line);padding:16px;display:grid;gap:10px;background:var(--bg)}
+.box h3{font-size:17px}
+.quote{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:var(--soft);padding:10px 12px;font-size:14px}
+.quote b{font-size:18px;font-stretch:112%}
+.ok{color:var(--redk);font-weight:700}
+.qf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qf .full{grid-column:1/-1}
+@media(max-width:600px){.qf{grid-template-columns:minmax(0,1fr)}}
+.prow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.prow svg{width:44px;height:44px}
+
+.chat{display:grid;grid-template-columns:320px minmax(0,1fr);border:1px solid var(--line);height:min(74vh,700px);min-height:480px;background:var(--bg)}
+.tl{border-right:1px solid var(--line);overflow-y:auto}
+.ti{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:var(--bg);width:100%;text-align:left;align-items:center}
+.ti:hover{background:var(--soft)}
+.ti[aria-current=true]{background:var(--soft);box-shadow:inset 4px 0 0 var(--red)}
+.ti .av{width:44px;height:44px;font-size:16px}
+.ti b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.dot{background:var(--red);color:#fff;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:inline-grid;place-items:center;padding:0 6px;line-height:1}
+.conv{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.ch{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;min-height:68px}
+.ch .av{width:44px;height:44px;font-size:16px}
+.msgs{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--soft)}
+.m{max-width:min(80%,520px);padding:10px 14px;background:var(--bg);align-self:flex-start;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.m.me{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.m time{display:block;font-size:12px;opacity:.7;margin-top:4px;white-space:normal}
+.m.q{border:2px solid var(--red);background:var(--bg);color:var(--ink);white-space:normal}
+.m.q b.big{display:block;font-size:24px;font-stretch:112%;margin:4px 0}
+.m.q .btn{margin-top:8px}
+.m.sys{align-self:center;background:none;color:var(--mut);font-size:13px;padding:2px;text-align:center}
+.day{align-self:center;font-size:12px;color:var(--mut);background:var(--bg);padding:2px 10px;margin-block:6px}
+.typing{font-size:13px;color:var(--mut);align-self:flex-start;font-style:italic}
+.comp{border-top:1px solid var(--line);padding:10px;display:grid;gap:8px}
+.quick{display:flex;gap:6px;overflow-x:auto}
+.quick button{flex:none;border:1px solid var(--line);background:var(--bg);padding:0 12px;min-height:36px;font-size:14px}
+.quick button:hover{border-color:var(--ink)}
+.cin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.cin textarea{resize:none;min-height:48px;max-height:140px}
+.cempty{display:grid;place-items:center;text-align:center;color:var(--mut);padding:24px;grid-row:1/-1}
+.back{display:none;background:none;border:0;font-size:26px;width:40px;height:44px;flex:none}
+@media(max-width:760px){.chat{grid-template-columns:minmax(0,1fr)}.chat.open .tl{display:none}.chat:not(.open) .conv{display:none}.back{display:block}}
+.mlink{position:relative;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px}
+footer{background:var(--ink);color:var(--bg);border-top:6px solid var(--red)}
+.fcols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
+footer h4{margin:0 0 10px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+footer a{text-decoration:none;opacity:.8}footer a:hover{opacity:1;text-decoration:underline}
+footer .logo{color:var(--bg)}
+.fine{margin-top:32px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));font-size:13px;opacity:.7;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols>div:first-child{grid-column:1/-1}}
+
+dialog{border:0;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);border-top:6px solid var(--red)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog .in{padding:24px;display:grid;gap:14px}
+dialog .x{position:absolute;right:8px;top:12px;width:44px;height:44px;background:none;border:0;font-size:26px;line-height:1}
+.pill{background:var(--soft);padding:10px 12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:14px 20px;font-weight:600;z-index:50;transition:transform .25s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="band wrap top" style="padding-block:12px">
+    <a class="logo" href="#inicio" aria-label="Syndes inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#e4002b"/><path d="M9 14h22v5H9zM9 21h22v5H9z" fill="#fff"/><path d="M20 9l6 5H14zM20 31l-6-5h12z" fill="#fff"/></svg>
+      Syndes
+    </a>
+    <nav aria-label="Principal">
+      <a href="#categorias">Categorías</a>
+      <a href="#productos">Productos</a>
+      <a href="#proveedores">Proveedores</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#cotizar">Cotizar</a>
+    </nav>
+    <div class="acct" id="acct">
+      <a class="btn ghost opt" href="#registro-vendedor">Vender en Syndes</a>
+      <a class="btn ghost" href="#ingresar">Iniciar sesión</a>
+      <a class="btn red" href="#registro">Registrarse</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SITIO PÚBLICO ============ -->
+<main id="site">
+<section class="band" id="inicio">
+  <div class="wrap hero">
+    <div>
+      <h1>Compra al por mayor directo a fabricantes de Latinoamérica</h1>
+      <p class="lead">Syndes conecta a empresas compradoras con proveedores verificados de toda la región. Compara precios por volumen, negocia en español o portugués y cierra pedidos con proveedores de 10 países.</p>
+      <form class="search" id="heroSearch" role="search">
+        <input id="q" type="search" placeholder="Busca productos: café, quinoa, acero, envases…" aria-label="Buscar productos">
+        <select id="qcat" aria-label="Categoría"></select>
+        <button class="btn red" type="submit">Buscar</button>
+      </form>
+      <div class="tags"><span>Búsquedas frecuentes:</span>
+        <button type="button" data-q="café">Café de especialidad</button>
+        <button type="button" data-q="quinoa">Quinoa</button>
+        <button type="button" data-q="alpaca">Fibra de alpaca</button>
+        <button type="button" data-q="cobre">Cobre</button>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 640 440" role="img" aria-label="Puerto de carga con barco portacontenedores, grúa roja y cordillera al fondo">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="var(--sea)"/></linearGradient>
+        <clipPath id="hull"><path d="M70 318h440l-34 54H112z"/></clipPath>
+      </defs>
+      <rect width="640" height="440" fill="url(#sky)"/>
+      <circle cx="120" cy="96" r="38" fill="#e4002b" opacity=".9"/>
+      <path d="M0 250 L70 190 L120 214 L190 150 L250 200 L300 172 L380 222 L450 160 L520 206 L580 176 L640 214 V300 H0Z" fill="var(--far)"/>
+      <path d="M190 150 L210 168 L198 166 L186 172 Z M450 160 L470 176 L458 175 L444 180Z" fill="var(--sky2)"/>
+      <path d="M0 278 Q120 246 240 270 T480 262 T640 272 V310 H0Z" fill="var(--mid)"/>
+      <rect y="300" width="640" height="140" fill="url(#sea)"/>
+      <g stroke="#fff" stroke-opacity=".18" stroke-width="2"><path d="M30 390h60M180 410h90M420 398h70M540 420h60M300 428h40"/></g>
+      <rect x="520" y="260" width="120" height="54" fill="#3a3a3a"/>
+      <rect x="520" y="260" width="120" height="6" fill="#5a5a5a"/>
+      <g>
+        <rect x="548" y="96" width="10" height="164" fill="#e4002b"/>
+        <rect x="602" y="96" width="10" height="164" fill="#b80023"/>
+        <path d="M553 150 L607 200 M607 150 L553 200 M553 200 L607 250 M607 200 L553 250" stroke="#e4002b" stroke-width="4"/>
+        <rect x="330" y="84" width="300" height="16" fill="#e4002b"/>
+        <rect x="330" y="96" width="300" height="4" fill="#8a001a"/>
+        <path d="M560 84 L585 40 L610 84" fill="none" stroke="#e4002b" stroke-width="6"/>
+        <path d="M585 40 L340 84" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="392" y="100" width="34" height="14" fill="var(--ink)"/>
+        <path d="M402 114v88M416 114v88" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="380" y="202" width="58" height="26" fill="#e4002b"/>
+        <rect x="380" y="202" width="58" height="4" fill="#ff5a75"/>
+        <text x="409" y="220" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="Archivo,sans-serif">SYN</text>
+      </g>
+      <g>
+        <g fill="#1a1a1a"><rect x="110" y="270" width="60" height="26"/><rect x="250" y="270" width="60" height="26"/></g>
+        <g fill="#e4002b"><rect x="170" y="270" width="80" height="26"/><rect x="310" y="270" width="60" height="26"/><rect x="140" y="244" width="60" height="26"/></g>
+        <g fill="#8c8c8c"><rect x="370" y="270" width="70" height="26"/><rect x="200" y="244" width="80" height="26"/><rect x="230" y="218" width="60" height="26"/></g>
+        <g fill="#f4f4f4"><rect x="280" y="244" width="60" height="26"/><rect x="440" y="270" width="50" height="26"/><rect x="340" y="244" width="60" height="26"/></g>
+        <g fill="#1a1a1a"><rect x="290" y="218" width="60" height="26"/></g>
+        <g stroke="#000" stroke-opacity=".25" stroke-width="1.5">
+          <path d="M120 272v22M130 272v22M140 272v22M150 272v22M160 272v22M180 272v22M195 272v22M210 272v22M225 272v22M240 272v22M260 272v22M275 272v22M290 272v22M320 272v22M335 272v22M350 272v22M380 272v22M395 272v22M410 272v22M425 272v22M450 272v22M465 272v22M478 272v22M150 246v22M165 246v22M180 246v22M210 246v22M230 246v22M250 246v22M265 246v22M290 246v22M305 246v22M320 246v22M350 246v22M365 246v22M380 246v22M240 220v22M255 220v22M270 220v22M300 220v22M315 220v22M330 220v22"/>
+        </g>
+        <path d="M110 296h380v4H110z" fill="#000" opacity=".3"/>
+      </g>
+      <rect x="84" y="250" width="26" height="46" fill="#f4f4f4"/>
+      <rect x="84" y="250" width="26" height="8" fill="#1a1a1a"/>
+      <rect x="92" y="232" width="8" height="18" fill="#1a1a1a"/>
+      <path d="M70 300h440l-34 72H112z" fill="#111"/>
+      <g clip-path="url(#hull)"><rect x="60" y="300" width="460" height="18" fill="#e4002b"/><rect x="60" y="350" width="460" height="30" fill="#000" opacity=".35"/></g>
+      <text x="140" y="342" font-size="15" font-weight="800" fill="#fff" font-family="Archivo,sans-serif" letter-spacing="1">SYNDES · CALLAO</text>
+      <path d="M112 372 H476 L486 382 H102Z" fill="#000" opacity=".4"/>
+      <text x="24" y="40" font-family="Archivo,sans-serif" font-size="13" font-weight="600" fill="var(--ink)">Rutas regionales e internacionales</text>
+    </svg>
+  </div>
+</section>
+
+<section class="roles band" id="vender">
+  <div class="wrap">
+    <div><h3>Para compradores</h3><p>Publica una solicitud de cotización y recibe ofertas de varios proveedores. Compara precio, pedido mínimo y plazo de entrega en tu panel.</p><a href="#registro">Crear cuenta de comprador</a></div>
+    <div><h3>Para proveedores</h3><p>Crea tu vitrina, publica tu catálogo con precios por volumen y responde solicitudes de empresas de toda la región.</p><a href="#registro-vendedor">Crear cuenta de vendedor</a></div>
+    <div><h3>Protección de pedido</h3><p>Pagos en custodia que se liberan cuando confirmas la recepción, con inspección de calidad opcional antes del embarque.</p><a href="#como">Ver el proceso</a></div>
+  </div>
+</section>
+
+<section class="band" id="categorias">
+  <div class="wrap">
+    <div class="head"><div><h2>Categorías</h2><p>Elige un sector para ver productos y proveedores de la región.</p></div></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="band" id="productos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><h2 id="ptitle">Productos destacados</h2><p>Precios FOB en dólares por unidad. El precio baja según el volumen del pedido.</p></div>
+      <select id="sort" aria-label="Ordenar" style="width:auto">
+        <option value="rel">Más relevantes</option>
+        <option value="lo">Precio: menor a mayor</option>
+        <option value="hi">Precio: mayor a menor</option>
+        <option value="moq">Pedido mínimo más bajo</option>
+      </select>
+    </div>
+    <div class="filters">
+      <div class="chips" id="chips" role="group" aria-label="País de origen"></div>
+      <label style="display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="onlyVer" style="width:22px;min-height:22px;accent-color:#e4002b"> Solo verificados</label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <p class="note">Productos, precios y proveedores de ejemplo para mostrar el funcionamiento del sitio. Los productos marcados “Nuevo” los publicaron vendedores registrados en este navegador.</p>
+  </div>
+</section>
+
+<section class="band" id="como" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="head"><div><h2>Cómo funciona</h2><p>De la búsqueda al contenedor en cuatro pasos.</p></div></div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><h3>Busca o publica</h3><p>Encuentra productos en el catálogo o publica lo que necesitas con cantidad, destino y plazo.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3>Compara ofertas</h3><p>Los vendedores de la categoría te cotizan y tú comparas las ofertas en tu panel de comprador.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3>Paga en custodia</h3><p>Tu pago queda retenido hasta que confirmas que la mercancía llegó como se acordó.</p></div></div>
+      <div class="step"><span class="n">4</span><div><h3>Recibe y califica</h3><p>Coordina logística y aduanas con operadores aliados y evalúa al proveedor al cerrar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="proveedores">
+  <div class="wrap">
+    <div class="head"><div><h2>Proveedores verificados</h2><p>Empresas con registro tributario, visita a planta y referencias comerciales revisadas.</p></div></div>
+    <div class="sups" id="sups"></div>
+    <p class="note meta">Empresas de ejemplo.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Oferta por país de origen</h2>
+      <p style="color:var(--mut);margin-top:10px">Productos publicados en el catálogo según el país del proveedor. Toca un país para filtrar.</p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div>
+      <h2>Comercio en tu idioma</h2>
+      <div class="perks">
+        <div><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#e4002b"/><path d="M7 14l5 5 9-10" stroke="#fff" stroke-width="3" fill="none"/></svg><div><h3>Verificación local</h3><p>Validamos registro tributario (RUC, NIT, RUT, CUIT, CNPJ o RFC) y la existencia física de la empresa.</p></div></div>
+        <div><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="var(--ink)"/><path d="M6 10h16M6 14h16M6 18h10" stroke="var(--bg)" stroke-width="2.5"/></svg><div><h3>Precios claros</h3><p>Escalas de precio por volumen, Incoterms y pedido mínimo visibles antes de contactar.</p></div></div>
+        <div><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="var(--ink)"/><circle cx="14" cy="14" r="7" stroke="var(--bg)" stroke-width="2.5" fill="none"/><path d="M7 14h14M14 7c-4 4-4 10 0 14M14 7c4 4 4 10 0 14" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg><div><h3>Acuerdos regionales</h3><p>Información sobre preferencias arancelarias entre países de la región para estimar el costo final.</p></div></div>
+        <div><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#e4002b"/><rect x="6" y="9" width="16" height="11" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M10 9V7h8v2" stroke="#fff" stroke-width="2.5" fill="none"/></svg><div><h3>Pago en custodia</h3><p>Transferencia, tarjeta corporativa o carta de crédito, con liberación al confirmar la entrega.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band rfq" id="cotizar">
+  <div class="wrap split">
+    <div>
+      <h2>Solicita una cotización</h2>
+      <p style="color:var(--mut);margin-top:10px;max-width:52ch">Describe lo que necesitas y los vendedores de la categoría te enviarán su oferta a tu panel. Necesitas una cuenta de comprador para publicar.</p>
+      <form class="f" id="rfq">
+        <label class="full">Producto que buscas<input id="r_prod" required placeholder="Ej. Café verde arábica lavado, grado 1"></label>
+        <label>Categoría<select id="r_cat"></select></label>
+        <label>Cantidad<input id="r_qty" type="number" min="1" required placeholder="500"></label>
+        <label>Unidad<select id="r_unit"><option>kg</option><option>toneladas</option><option>unidades</option><option>metros</option><option>contenedores 20'</option><option>contenedores 40'</option></select></label>
+        <label>País de destino<select id="r_dest"></select></label>
+        <label class="full">Detalles<textarea id="r_det" rows="4" placeholder="Especificaciones, certificaciones, empaque, Incoterm, fecha de entrega…"></textarea></label>
+        <div class="full"><button class="btn red" type="submit">Publicar solicitud</button></div>
+      </form>
+    </div>
+    <div id="rfqSide"></div>
+  </div>
+</section>
+</main>
+
+<!-- ============ INGRESAR / REGISTRO ============ -->
+<main id="auth" hidden>
+  <div class="auth">
+    <div class="side band">
+      <div>
+        <h1>Elige cómo quieres usar Syndes</h1>
+        <p>Una cuenta de comprador te lleva a tu panel de compras. Una cuenta de vendedor te lleva a tu panel de ventas para publicar productos y cotizar.</p>
+      </div>
+      <ul>
+        <li><b>Comprador</b>Publica solicitudes, recibe cotizaciones y acepta la mejor oferta.</li>
+        <li><b>Vendedor</b>Publica tu catálogo, recibe solicitudes de tu categoría y envía cotizaciones.</li>
+      </ul>
+    </div>
+    <div class="band" style="display:grid;justify-items:center;align-content:start">
+      <div class="main">
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tLogin" aria-selected="true" data-tab="login">Iniciar sesión</button>
+          <button role="tab" id="tReg" aria-selected="false" data-tab="reg">Crear cuenta</button>
+        </div>
+
+        <form id="fLogin" class="f" style="margin-top:0">
+          <label class="full">Correo electrónico<input id="l_mail" type="email" required autocomplete="email"></label>
+          <label class="full">Contraseña<input id="l_pass" type="password" required autocomplete="current-password"></label>
+          <p class="err full" id="lErr" role="alert"></p>
+          <div class="full" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn red" type="submit">Entrar</button><span class="meta">¿No tienes cuenta? <a href="#registro">Regístrate</a></span></div>
+        </form>
+
+        <form id="fReg" class="f" style="margin-top:0" hidden>
+          <fieldset class="full rolepick" style="border:0;padding:0;margin:0">
+            <legend style="font-weight:700;margin-bottom:10px">Tipo de cuenta</legend>
+            <label><input type="radio" name="role" id="g_rc" value="c" checked>
+              <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="var(--ink)"/><path d="M8 11h3l3 12h12l3-9H13" stroke="var(--bg)" stroke-width="2.4" fill="none"/><circle cx="15" cy="27" r="2" fill="var(--bg)"/><circle cx="25" cy="27" r="2" fill="var(--bg)"/></svg>
+              <b>Comprador</b><span class="meta">Busco proveedores y quiero cotizaciones</span></label>
+            <label><input type="radio" name="role" id="g_rv" value="v">
+              <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#e4002b"/><path d="M8 14l10-6 10 6v14H8z" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M14 28v-8h8v8" stroke="#fff" stroke-width="2.4" fill="none"/></svg>
+              <b>Vendedor</b><span class="meta">Fabrico o distribuyo y quiero vender</span></label>
+          </fieldset>
+          <label>Nombre y apellido<input id="g_name" required autocomplete="name"></label>
+          <label>Empresa<input id="g_co" required autocomplete="organization"></label>
+          <label>Correo electrónico<input id="g_mail" type="email" required autocomplete="email"></label>
+          <label>País<select id="g_country"></select></label>
+          <label class="sellerOnly" hidden>Categoría principal<select id="g_cat"></select></label>
+          <label class="sellerOnly" hidden>Registro tributario (RUC, NIT, RUT…)<input id="g_tax" placeholder="Opcional"></label>
+          <label>Contraseña<input id="g_pass" type="password" required minlength="6" autocomplete="new-password"></label>
+          <label>Repite la contraseña<input id="g_pass2" type="password" required minlength="6" autocomplete="new-password"></label>
+          <p class="err full" id="gErr" role="alert"></p>
+          <div class="full" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn red" type="submit" id="gBtn">Crear cuenta de comprador</button><span class="meta">¿Ya tienes cuenta? <a href="#ingresar">Inicia sesión</a></span></div>
+        </form>
+
+        <div class="demo">
+          <b>¿Solo quieres probar?</b>
+          <div class="acts">
+            <button class="btn ghost sm" type="button" data-demo="c">Entrar como comprador de prueba</button>
+            <button class="btn ghost sm" type="button" data-demo="v">Entrar como vendedor de prueba</button>
+          </div>
+          <p class="meta">Versión de demostración: las cuentas y datos se guardan solo en este navegador. No uses una contraseña real.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ PANEL COMPRADOR ============ -->
+<main id="pc" hidden>
+  <section class="band dark phead">
+    <div class="wrap">
+      <div><span class="chip">Cuenta de comprador</span><h1 id="pcName"></h1><p class="meta" id="pcCo" style="margin-top:10px;font-size:16px"></p></div>
+      <div class="acts"><a class="btn inv" href="#mensajes">Mensajes <span id="pcMsgN"></span></a><a class="btn red" href="#cotizar">Nueva solicitud</a><a class="btn ghost" href="#productos">Explorar productos</a></div>
+    </div>
+  </section>
+  <section class="band" style="padding-bottom:0"><div class="wrap kpis" id="pcK"></div></section>
+  <section class="band">
+    <div class="wrap split" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+      <div><h2>Mis solicitudes y cotizaciones</h2><div class="list" id="pcList"></div></div>
+      <div><h2>Recomendado para ti</h2><div id="pcRec" style="margin-top:12px"></div></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PANEL VENDEDOR ============ -->
+<main id="pv" hidden>
+  <section class="band dark phead">
+    <div class="wrap">
+      <div><span class="chip">Cuenta de vendedor</span><h1 id="pvName"></h1><p class="meta" id="pvCo" style="margin-top:10px;font-size:16px"></p></div>
+      <div class="acts"><a class="btn red" href="#mensajes">Mensajes <span id="pvMsgN"></span></a><button class="btn inv" type="button" id="pvShop">Ver mi vitrina</button><a class="btn ghost" href="#inicio">Ir al mercado</a></div>
+    </div>
+  </section>
+  <section class="band" style="padding-bottom:0"><div class="wrap kpis" id="pvK"></div></section>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Solicitudes de compradores</h2>
+        <p class="meta" id="pvCat" style="margin-top:8px;font-size:15px"></p>
+        <div class="list" id="pvInbox"></div>
+      </div>
+      <div>
+        <h2>Publicar producto</h2>
+        <form class="f" id="fProd">
+          <label class="full">Nombre del producto<input id="v_name" required placeholder="Ej. Quinoa roja orgánica"></label>
+          <label>Categoría<select id="v_cat"></select></label>
+          <label>Unidad<select id="v_unit"><option>kg</option><option>toneladas</option><option>unidades</option><option>m²</option><option>m³</option><option>metros</option></select></label>
+          <label>Precio desde (US$)<input id="v_lo" type="number" step="0.01" min="0.01" required></label>
+          <label>Precio hasta (US$)<input id="v_hi" type="number" step="0.01" min="0.01" required></label>
+          <label>Pedido mínimo<input id="v_moq" type="number" min="1" required></label>
+          <div style="align-self:end"><button class="btn red" type="submit" style="width:100%;justify-content:center">Publicar</button></div>
+        </form>
+        <h3 style="margin-top:32px;font-size:22px">Mis productos</h3>
+        <div id="pvProds" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MENSAJES ============ -->
+<main id="pm" hidden>
+  <section class="band" style="padding-bottom:16px">
+    <div class="wrap head"><div><h1 style="font-size:clamp(30px,4vw,44px)">Mensajes</h1><p class="meta" id="pmSub" style="font-size:15px;margin-top:8px"></p></div><a class="btn ghost" id="pmBack" href="#comprador">Volver a mi panel</a></div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="chat" id="chat">
+        <div class="tl" id="tl" aria-label="Conversaciones"></div>
+        <div class="conv">
+          <div class="ch" id="ch"></div>
+          <div class="msgs" id="msgs" aria-live="polite"></div>
+          <form class="comp" id="cform">
+            <div class="quick" id="quick"></div>
+            <div class="cin"><textarea id="c_text" rows="1" placeholder="Escribe un mensaje…" aria-label="Mensaje"></textarea><button class="btn red" type="submit">Enviar</button></div>
+          </form>
+        </div>
+      </div>
+      <p class="note">Versión de demostración: los mensajes se guardan en este navegador. Abre la página en otra pestaña e ingresa con la otra cuenta para chatear en tiempo real. Los proveedores y compradores de ejemplo contestan con respuestas automáticas.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <a class="logo" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#e4002b"/><path d="M9 14h22v5H9zM9 21h22v5H9z" fill="#fff"/><path d="M20 9l6 5H14zM20 31l-6-5h12z" fill="#fff"/></svg>Syndes</a>
+        <p style="margin-top:12px;opacity:.8;max-width:36ch;font-size:15px">Mercado B2B que conecta compradores y proveedores de Latinoamérica.</p>
+      </div>
+      <div><h4>Compradores</h4><ul><li><a href="#productos">Buscar productos</a></li><li><a href="#cotizar">Pedir cotización</a></li><li><a href="#registro">Crear cuenta de comprador</a></li><li><a href="#como">Pago en custodia</a></li></ul></div>
+      <div><h4>Proveedores</h4><ul><li><a href="#registro-vendedor">Vender en Syndes</a></li><li><a href="#proveedores">Verificación</a></li><li><a href="#vendedor">Panel de vendedor</a></li><li><a href="#ingresar">Iniciar sesión</a></li></ul></div>
+      <div><h4>Syndes</h4><ul><li><a href="#inicio">Nosotros</a></li><li><a href="#inicio">Centro de ayuda</a></li><li><a href="#inicio">Términos y condiciones</a></li><li><a href="#inicio">Privacidad</a></li></ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Syndes</span><span>Español · Português · English</span></div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <form method="dialog" class="in" id="dform">
+    <button class="x" value="cancel" aria-label="Cerrar" formnovalidate>×</button>
+    <h2 id="dTitle" style="font-size:26px;padding-right:40px">Escribir al proveedor</h2>
+    <div class="pill" id="dInfo"></div>
+    <label>Cantidad requerida<input id="d_qty" type="number" min="1" required></label>
+    <label>Mensaje<textarea id="d_msg" rows="4"></textarea></label>
+    <button class="btn red" value="ok" type="submit" style="justify-content:center">Enviar y abrir chat</button>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(_){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>new Date().toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
+const CHECK='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>';
+
+const ICON={
+ agro:'<svg viewBox="0 0 48 48"><path d="M12 14h24l4 30H8z" fill="#c9a26b"/><path d="M12 14h24l-2 6H14z" fill="#a9824d"/><path d="M16 8h16l4 6H12z" fill="#e0c08c"/><ellipse cx="24" cy="32" rx="6" ry="8" fill="#5a3418"/><path d="M24 25c-2 4-2 10 0 14" stroke="#c9a26b" stroke-width="1.5" fill="none"/></svg>',
+ tex:'<svg viewBox="0 0 48 48"><rect x="6" y="12" width="30" height="26" fill="#e4002b"/><rect x="6" y="12" width="30" height="5" fill="#ff5a75"/><ellipse cx="36" cy="25" rx="6" ry="13" fill="#b80023"/><ellipse cx="36" cy="25" rx="2.5" ry="5" fill="#600012"/><path d="M6 38h30l6 6H12z" fill="#e4002b" opacity=".6"/></svg>',
+ maq:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="#444"/><circle cx="24" cy="24" r="14" fill="none" stroke="#777" stroke-width="6" stroke-dasharray="5 4"/><circle cx="24" cy="24" r="5" fill="#ddd"/></svg>',
+ min:'<svg viewBox="0 0 48 48"><path d="M4 38l8-14h24l8 14z" fill="#b8733a"/><path d="M12 24h24l-4-8H16z" fill="#d98e4c"/><path d="M4 38h40v4H4z" fill="#7a4a22"/><path d="M16 16h16l-2-4H18z" fill="#f0b07a"/></svg>',
+ cons:'<svg viewBox="0 0 48 48"><g fill="#b03a2e"><rect x="4" y="30" width="18" height="10"/><rect x="24" y="30" width="18" height="10"/><rect x="14" y="18" width="18" height="10"/><rect x="34" y="18" width="10" height="10"/><rect x="4" y="18" width="8" height="10"/></g><g fill="#d65a4c"><rect x="4" y="30" width="18" height="2"/><rect x="24" y="30" width="18" height="2"/><rect x="14" y="18" width="18" height="2"/></g></svg>',
+ env:'<svg viewBox="0 0 48 48"><path d="M8 16l16-8 16 8v20l-16 8-16-8z" fill="#c69c6d"/><path d="M24 24v20l16-8V16z" fill="#a67c4d"/><path d="M8 16l16 8 16-8-16-8z" fill="#e0bc8c"/><path d="M16 12l16 8v6" stroke="#8a6338" stroke-width="2" fill="none"/></svg>',
+ qui:'<svg viewBox="0 0 48 48"><path d="M18 6h12v8l8 24a4 4 0 0 1-4 6H14a4 4 0 0 1-4-6l8-24z" fill="#9aa"/><path d="M14 28h20l4 10a4 4 0 0 1-4 6H14a4 4 0 0 1-4-6z" fill="#e4002b"/><rect x="16" y="4" width="16" height="4" fill="#555"/></svg>',
+ ele:'<svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" fill="#222"/><rect x="14" y="14" width="20" height="20" fill="#3a3a3a"/><g stroke="#c9a400" stroke-width="2.5"><path d="M14 4v4M20 4v4M26 4v4M32 4v4M14 40v4M20 40v4M26 40v4M32 40v4M4 14h4M4 20h4M4 26h4M4 32h4M40 14h4M40 20h4M40 26h4M40 32h4"/></g></svg>',
+ mue:'<svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="18" fill="#8b5a2b"/><rect x="8" y="24" width="32" height="6" fill="#a8703c"/><path d="M10 30h4v14h-4zM34 30h4v14h-4z" fill="#6b4220"/><rect x="10" y="6" width="28" height="3" fill="#a8703c"/></svg>'
+};
+const CATS=[
+ {id:'agro',n:'Agroalimentos',d:'Café, quinoa, cacao, frutas'},
+ {id:'tex',n:'Textiles y confección',d:'Alpaca, algodón, uniformes'},
+ {id:'maq',n:'Maquinaria industrial',d:'Agrícola, procesamiento'},
+ {id:'min',n:'Minería y metales',d:'Cobre, zinc, litio, acero'},
+ {id:'cons',n:'Construcción',d:'Cerámica, cemento, perfiles'},
+ {id:'env',n:'Envases y embalaje',d:'Cartón, PET, vidrio'},
+ {id:'qui',n:'Químicos y plásticos',d:'Resinas, fertilizantes'},
+ {id:'ele',n:'Electrónica',d:'Componentes, iluminación LED'},
+ {id:'mue',n:'Muebles y madera',d:'Madera certificada, oficina'}
+];
+const FLAG={Bolivia:'BO',Perú:'PE',Chile:'CL',Argentina:'AR',Brasil:'BR',Colombia:'CO',México:'MX',Ecuador:'EC',Uruguay:'UY',Paraguay:'PY'};
+const COUNTRIES=Object.keys(FLAG);
+const BASE=[
+ ['Café verde arábica lavado, grado 1','agro','Colombia','Cafés del Quindío S.A.S.',4.8,6.2,'kg',1000,1,9],
+ ['Quinoa real orgánica blanca','agro','Bolivia','Andes Granos S.R.L.',2.9,3.6,'kg',2000,1,12],
+ ['Cacao fino de aroma en grano','agro','Ecuador','Cacaotera Manabí Cía. Ltda.',3.4,4.1,'kg',1500,1,7],
+ ['Hilado 100% baby alpaca','tex','Perú','Hilandería Altiplano S.A.C.',38,46,'kg',50,1,15],
+ ['Camisetas de algodón pima, 180 g','tex','Perú','Textil Lima Norte S.A.C.',4.2,6.5,'unidades',500,1,6],
+ ['Jeans de mezclilla para mayoreo','tex','México','Confecciones Bajío S.A. de C.V.',7.5,11,'unidades',300,0,4],
+ ['Sembradora de precisión 12 surcos','maq','Argentina','Metalúrgica Pampa S.A.',18500,24000,'unidades',1,1,22],
+ ['Despulpadora de frutas 500 kg/h','maq','Brasil','Inox Equipamentos Ltda.',3200,4100,'unidades',1,1,11],
+ ['Cátodos de cobre grado A','min','Chile','Metales del Norte SpA',8900,9400,'toneladas',25,1,18],
+ ['Concentrado de zinc','min','Bolivia','Minera Potosí S.A.',1450,1700,'toneladas',100,0,8],
+ ['Porcelanato 60×60 rectificado','cons','Brasil','Cerâmica Paulista Ltda.',6.8,9.2,'m²',800,1,14],
+ ['Perfiles de aluminio para ventanería','cons','México','Aluminios Monterrey S.A. de C.V.',4.1,5.3,'kg',1000,1,10],
+ ['Cajas de cartón corrugado doble onda','env','Chile','Envases Australes SpA',0.32,0.58,'unidades',5000,1,9],
+ ['Preformas PET 28 g','env','Colombia','Plásticos Andinos S.A.S.',0.04,0.06,'unidades',50000,0,5],
+ ['Fertilizante NPK 15-15-15','qui','Paraguay','Agroquímica del Este S.A.',420,510,'toneladas',20,1,6],
+ ['Resina de polietileno PEAD','qui','Argentina','Polímeros del Plata S.A.',1150,1300,'toneladas',20,1,13],
+ ['Paneles LED 60×60, 40 W','ele','México','Iluminación Tecno S.A. de C.V.',9.5,13,'unidades',200,1,7],
+ ['Muebles de oficina en madera de eucalipto','mue','Uruguay','Maderas del Litoral S.A.',85,140,'unidades',20,1,16],
+ ['Tableros de pino radiata','mue','Chile','Forestal Biobío SpA',210,260,'m³',30,1,20],
+ ['Arándanos frescos IQF','agro','Perú','Agroexport Ica S.A.C.',3.1,3.9,'kg',3000,1,8],
+ ['Yerba mate con palo, 1 kg','agro','Argentina','Yerbatera Misiones S.R.L.',2.2,2.8,'unidades',1000,0,25],
+ ['Carbonato de litio grado batería','min','Argentina','Litio Puna S.A.',11500,13800,'toneladas',10,1,5]
+].map((r,i)=>({id:'p'+i,name:r[0],cat:r[1],c:r[2],sup:r[3],lo:r[4],hi:r[5],u:r[6],moq:r[7],ver:!!r[8],yrs:r[9]}));
+const SAMPLE_RFQ=[
+ {id:'s1',prod:'Café verde arábica, taza 84+',cat:'agro',qty:2,unit:"contenedores 20'",dest:'Chile',co:'Tostadores del Sur (ejemplo)',det:'Certificación orgánica, sacos de yute de 69 kg, FOB.',when:'12 dic 2026',sample:1},
+ {id:'s2',prod:'Quinoa blanca lavada',cat:'agro',qty:18,unit:'toneladas',dest:'México',co:'Distribuidora Azteca (ejemplo)',det:'Bolsas de 25 kg, entrega en enero.',when:'10 dic 2026',sample:1},
+ {id:'s3',prod:'Hilado de alpaca para tejido a mano',cat:'tex',qty:300,unit:'kg',dest:'Uruguay',co:'Lanas del Río (ejemplo)',det:'Colores naturales, conos de 1 kg.',when:'14 dic 2026',sample:1},
+ {id:'s4',prod:'Cajas de cartón para exportación de fruta',cat:'env',qty:40000,unit:'unidades',dest:'Perú',co:'Frutícola Norte (ejemplo)',det:'Medida 50×30×20 cm, impresión 2 colores.',when:'15 dic 2026',sample:1},
+ {id:'s5',prod:'Cerámica para piso 45×45',cat:'cons',qty:3000,unit:'metros',dest:'Bolivia',co:'Constructora Illimani (ejemplo)',det:'Tráfico alto, entrega CIF Arica.',when:'9 dic 2026',sample:1},
+ {id:'s6',prod:'Envasadora de granos automática',cat:'maq',qty:2,unit:'unidades',dest:'Paraguay',co:'Molinos Guaraní (ejemplo)',det:'Bolsas de 1 a 5 kg, 220 V.',when:'11 dic 2026',sample:1}
+];
+
+let U=load('syndes-users',[]);
+let SP=load('syndes-prods',[]);
+let R=load('syndes-rfq',[]);
+let Q=load('syndes-quotes',[]);
+let sid=(()=>{try{const v=sessionStorage.getItem('syndes-session');if(v!==null)return JSON.parse(v)}catch(_){}return load('syndes-session',null)})();
+let T=load('syndes-threads',[]),M=load('syndes-msgs',[]);
+const me=()=>U.find(u=>u.id===sid)||null;
+const allP=()=>BASE.concat(SP);
+const S={q:'',cat:'',c:'',sort:'rel',ver:false};
+const fmt=n=>{n=+n;return n>=1000?n.toLocaleString('es',{maximumFractionDigits:0}):n<1?n.toFixed(2):n.toLocaleString('es',{maximumFractionDigits:2})};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const catName=id=>(CATS.find(c=>c.id===id)||{}).n||'';
+const unit1=u=>u==='unidades'?'unidad':u;
+const initials=n=>esc(String(n).replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,'').split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'S');
+
+const catOpts=CATS.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+$('qcat').innerHTML='<option value="">Todas las categorías</option>'+catOpts;
+$('r_cat').innerHTML=catOpts;$('g_cat').innerHTML=catOpts;$('v_cat').innerHTML=catOpts;
+$('r_dest').innerHTML=COUNTRIES.map(c=>`<option>${c}</option>`).join('')+'<option>Estados Unidos</option><option>Europa</option><option>Asia</option>';
+$('g_country').innerHTML=COUNTRIES.map(c=>`<option>${c}</option>`).join('');
+
+let toastT;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)}
+
+/* ---------- público ---------- */
+function renderCats(){
+  const P=allP();
+  $('cats').innerHTML=CATS.map(c=>`<button class="cat" data-cat="${c.id}" aria-pressed="${S.cat===c.id}">${ICON[c.id]}<b>${c.n}</b><span>${c.d} · ${P.filter(p=>p.cat===c.id).length} productos</span></button>`).join('');
+}
+function renderChips(){
+  $('chips').innerHTML=['',...COUNTRIES].map(c=>`<button data-c="${c}" aria-pressed="${S.c===c}">${c?FLAG[c]+' · '+c:'Todos los países'}</button>`).join('');
+}
+function list(){
+  const q=norm(S.q.trim());
+  let r=allP().filter(p=>(!S.cat||p.cat===S.cat)&&(!S.c||p.c===S.c)&&(!S.ver||p.ver)&&(!q||norm(p.name+' '+p.sup+' '+catName(p.cat)+' '+p.c).includes(q)));
+  if(S.sort==='rel')r.sort((a,b)=>(b.owner?1:0)-(a.owner?1:0));
+  if(S.sort==='lo')r.sort((a,b)=>a.lo-b.lo);
+  if(S.sort==='hi')r.sort((a,b)=>b.lo-a.lo);
+  if(S.sort==='moq')r.sort((a,b)=>a.moq-b.moq);
+  return r;
+}
+function renderGrid(){
+  const r=list();
+  const bits=[S.cat&&catName(S.cat),S.c,S.q&&`“${S.q}”`].filter(Boolean);
+  $('ptitle').textContent=bits.length?'Resultados':'Productos destacados';
+  $('count').textContent=`${r.length} producto${r.length===1?'':'s'}${bits.length?' · '+bits.join(' · '):''}`;
+  $('grid').innerHTML=r.length?r.map(p=>`<article class="card">
+    <div class="pic">${ICON[p.cat]||''}<span class="flag">${FLAG[p.c]||''} ${esc(p.c)}</span>${p.owner?'<span class="new">Nuevo</span>':''}</div>
+    <div class="body">
+      <h3>${esc(p.name)}</h3>
+      <div class="price">US$ ${fmt(p.lo)} – ${fmt(p.hi)} <small>/ ${esc(unit1(p.u))}</small></div>
+      <div class="meta">Pedido mínimo: ${fmt(p.moq)} ${esc(p.u)} · ${catName(p.cat)}</div>
+      <div class="sup"><span>${esc(p.sup)}</span>${p.ver?`<span class="ver">${CHECK}Verificado</span>`:''}<span class="meta">${p.owner?'Verificación pendiente':p.yrs+' años'}</span></div>
+      <button class="btn" data-contact="${esc(p.id)}">Contactar proveedor</button>
+    </div></article>`).join(''):'<div class="empty">No hay productos con estos filtros. Prueba otra búsqueda o <a href="#cotizar">publica una solicitud de cotización</a>.</div>';
+}
+function renderSups(){
+  const m={};BASE.forEach(p=>{(m[p.sup]=m[p.sup]||{n:p.sup,c:p.c,yrs:p.yrs,ver:p.ver,cats:new Set(),k:0}).k++;m[p.sup].cats.add(catName(p.cat))});
+  const top=Object.values(m).filter(s=>s.ver).sort((a,b)=>b.yrs-a.yrs).slice(0,6);
+  $('sups').innerHTML=top.map(s=>`<div class="sp"><div class="row"><div class="av">${initials(s.n)}</div><div><h3>${esc(s.n)}</h3><div class="meta">${FLAG[s.c]} ${esc(s.c)} · ${[...s.cats].join(', ')}</div></div></div>
+  <div class="stats"><span><b>${s.yrs}</b>años en Syndes</span><span><b>${s.k}</b>producto${s.k>1?'s':''}</span></div>
+  <span class="ver">${CHECK}Verificado</span>
+  <button data-sup="${esc(s.n)}">Ver productos</button></div>`).join('');
+}
+function renderBars(){
+  const P=allP();
+  const k=COUNTRIES.map(c=>[c,P.filter(p=>p.c===c).length]).sort((a,b)=>b[1]-a[1]);
+  const mx=k[0][1]||1;
+  $('bars').innerHTML=k.map(([c,n])=>`<button class="bar" data-c="${c}" style="width:100%;background:none;border:0;padding:4px 0;text-align:left;color:inherit;min-height:36px"><span>${FLAG[c]} · ${c}</span><span><i style="width:${n/mx*100}%"></i></span><b>${n}</b></button>`).join('');
+}
+function renderRfqSide(){
+  const u=me();
+  if(!u){$('rfqSide').innerHTML=`<div class="gate"><h3 style="font-size:22px">Ingresa para cotizar</h3><p class="meta" style="font-size:15px">Crea una cuenta de comprador para publicar solicitudes y recibir ofertas en tu panel.</p><div class="acts"><a class="btn red" href="#registro">Crear cuenta</a><a class="btn ghost" href="#ingresar">Iniciar sesión</a></div></div>`;return}
+  if(u.role==='v'){$('rfqSide').innerHTML=`<div class="gate"><h3 style="font-size:22px">Estás con una cuenta de vendedor</h3><p class="meta" style="font-size:15px">Las solicitudes de compradores de tu categoría llegan a tu panel, donde puedes cotizarlas.</p><div class="acts"><a class="btn red" href="#vendedor">Ir a mi panel</a></div></div>`;return}
+  const mine=R.filter(r=>r.buyer===u.id).slice(0,4);
+  $('rfqSide').innerHTML=`<h3 style="font-size:22px">Mis últimas solicitudes</h3><div class="list">${mine.length?mine.map(r=>{const n=Q.filter(q=>q.rfq===r.id).length;return `<div class="req"><div><b>${esc(r.prod)}</b><br>${esc(r.qty)} ${esc(r.unit)} · ${esc(catName(r.cat))}<br><span class="meta">${esc(r.type||'Solicitud de cotización')} · ${esc(r.when)}</span></div><span class="${n?'ok':'meta'}">${n} cotizaci${n===1?'ón':'ones'}</span></div>`}).join(''):'<div class="req" style="border-left-color:var(--line)"><span class="meta">Aún no tienes solicitudes.</span></div>'}</div><p style="margin-top:14px"><a class="btn sm" href="#comprador">Ver todo en mi panel</a></p>`;
+}
+function refreshSite(){renderCats();renderChips();renderGrid();renderBars();renderRfqSide()}
+
+$('heroSearch').addEventListener('submit',e=>{e.preventDefault();S.q=$('q').value;S.cat=$('qcat').value;refreshSite();go('productos')});
+document.querySelectorAll('.tags button').forEach(b=>b.addEventListener('click',()=>{$('q').value=b.dataset.q;S.q=b.dataset.q;S.cat='';$('qcat').value='';refreshSite();go('productos')}));
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;S.cat=S.cat===b.dataset.cat?'':b.dataset.cat;$('qcat').value=S.cat;refreshSite();go('productos')});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.c=b.dataset.c;renderChips();renderGrid()});
+$('bars').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.c=b.dataset.c;renderChips();renderGrid();go('productos')});
+$('sort').addEventListener('change',e=>{S.sort=e.target.value;renderGrid()});
+$('onlyVer').addEventListener('change',e=>{S.ver=e.target.checked;renderGrid()});
+$('sups').addEventListener('click',e=>{const b=e.target.closest('[data-sup]');if(!b)return;showVitrina(b.dataset.sup)});
+function showVitrina(name){S.q=name;S.cat='';S.c='';$('q').value=name;$('qcat').value='';refreshSite();go('productos')}
+
+function needBuyer(){
+  const u=me();
+  if(!u){toast('Inicia sesión o crea una cuenta de comprador para continuar.');location.hash='ingresar';return null}
+  if(u.role!=='c'){toast('Las cuentas de vendedor no pueden pedir cotizaciones. Usa una cuenta de comprador.');return null}
+  return u;
+}
+
+let cur=null;
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-contact]');if(!b)return;
+  if(!needBuyer())return;
+  cur=allP().find(p=>p.id===b.dataset.contact);if(!cur)return;
+  $('dInfo').innerHTML=`<b>${esc(cur.name)}</b><br>${esc(cur.sup)} · ${esc(cur.c)}<br>US$ ${fmt(cur.lo)} – ${fmt(cur.hi)} por ${esc(unit1(cur.u))} · Mínimo ${fmt(cur.moq)} ${esc(cur.u)}`;
+  $('d_qty').value=cur.moq;$('d_qty').min=cur.moq;
+  $('d_msg').value=`Hola, me interesa ${cur.name}. ¿Podrían enviarme precio para esta cantidad, plazo de entrega e Incoterm disponible?`;
+  $('dlg').showModal()});
+$('dform').addEventListener('submit',e=>{
+  if(e.submitter&&e.submitter.value==='cancel')return;
+  if(!$('dform').reportValidity()){e.preventDefault();return}
+  const u=me();if(!u||!cur)return;
+  const t=getThread({buyer:u.id,buyerCo:u.co,seller:cur.owner||null,sellerCo:cur.sup,subject:cur.name,prod:cur.id});
+  const txt=`Cantidad: ${$('d_qty').value} ${cur.u}\n${$('d_msg').value.trim()}`;
+  post(t,'b',txt);autoReply(t,'b',txt);openChat(t);
+});
+
+function addReq(o){o.id=uid();o.when=today();R.unshift(o);store('syndes-rfq',R);renderRfqSide()}
+$('rfq').addEventListener('submit',e=>{e.preventDefault();
+  const u=needBuyer();if(!u)return;
+  addReq({prod:$('r_prod').value,cat:$('r_cat').value,qty:$('r_qty').value,unit:$('r_unit').value,dest:$('r_dest').value,co:u.co,det:$('r_det').value,type:'Solicitud de cotización',buyer:u.id});
+  const c=catName($('r_cat').value);
+  $('rfq').reset();
+  toast(`Solicitud publicada. Los vendedores de ${c} la verán en su panel.`);
+});
+
+/* ---------- cuentas ---------- */
+async function hash(pw,salt){
+  const s=salt+'|'+pw;
+  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  catch(_){let h=5381;for(const ch of s)h=(h*33^ch.charCodeAt(0))>>>0;return 'f'+h.toString(16)}
+}
+function setSession(id){sid=id;store('syndes-session',id);try{sessionStorage.setItem('syndes-session',JSON.stringify(id))}catch(_){}}
+function home(u){return u.role==='v'?'vendedor':'comprador'}
+let pending=null;
+
+function setTab(t){
+  const reg=t==='reg';
+  $('tLogin').setAttribute('aria-selected',!reg);$('tReg').setAttribute('aria-selected',reg);
+  $('fLogin').hidden=reg;$('fReg').hidden=!reg;$('lErr').textContent='';$('gErr').textContent='';
+}
+function setRole(r){$(r==='v'?'g_rv':'g_rc').checked=true;syncRole()}
+function syncRole(){
+  const v=$('g_rv').checked;
+  document.querySelectorAll('.sellerOnly').forEach(x=>x.hidden=!v);
+  $('gBtn').textContent=v?'Crear cuenta de vendedor':'Crear cuenta de comprador';
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.tab==='reg'?'registro':'ingresar'}));
+document.querySelectorAll('input[name=role]').forEach(r=>r.addEventListener('change',syncRole));
+
+$('fReg').addEventListener('submit',async e=>{e.preventDefault();
+  const mail=$('g_mail').value.trim().toLowerCase();
+  if(U.some(u=>u.mail===mail)){$('gErr').textContent='Ya existe una cuenta con ese correo. Inicia sesión.';return}
+  if($('g_pass').value!==$('g_pass2').value){$('gErr').textContent='Las contraseñas no coinciden.';return}
+  const salt=uid(),role=$('g_rv').checked?'v':'c';
+  const u={id:uid(),role,name:$('g_name').value.trim(),co:$('g_co').value.trim(),mail,country:$('g_country').value,cat:role==='v'?$('g_cat').value:'',tax:role==='v'?$('g_tax').value.trim():'',salt,hash:await hash($('g_pass').value,salt),since:today()};
+  U.push(u);store('syndes-users',U);setSession(u.id);$('fReg').reset();syncRole();
+  toast(`Cuenta creada. Bienvenido, ${u.name.split(' ')[0]}.`);
+  location.hash=home(u);
+});
+$('fLogin').addEventListener('submit',async e=>{e.preventDefault();
+  const mail=$('l_mail').value.trim().toLowerCase();
+  const u=U.find(x=>x.mail===mail);
+  if(!u||u.hash!==await hash($('l_pass').value,u.salt)){$('lErr').textContent='Correo o contraseña incorrectos.';return}
+  setSession(u.id);$('fLogin').reset();
+  const dest=pending&&pending===home(u)?pending:home(u);pending=null;
+  location.hash=dest;
+});
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',async()=>{
+  const r=b.dataset.demo,mail=r==='v'?'vendedor.demo@syndes.test':'comprador.demo@syndes.test';
+  let u=U.find(x=>x.mail===mail);
+  if(!u){const salt=uid();u=r==='v'?{id:uid(),role:'v',name:'Rosa Quispe',co:'Granos del Altiplano (prueba)',mail,country:'Bolivia',cat:'agro',tax:'',salt,hash:await hash('demo123',salt),since:today()}:{id:uid(),role:'c',name:'Martín Rojas',co:'Importadora del Pacífico (prueba)',mail,country:'Chile',cat:'',tax:'',salt,hash:await hash('demo123',salt),since:today()};U.push(u);store('syndes-users',U)}
+  setSession(u.id);location.hash=home(u);
+}));
+function logout(){setSession(null);toast('Sesión cerrada.');location.hash='inicio';route()}
+
+function renderAcct(){
+  const u=me();
+  $('acct').innerHTML=u?`<div class="who opt"><b>${esc(u.name)}</b><span class="meta">${u.role==='v'?'Vendedor':'Comprador'} · ${esc(u.co)}</span></div><a class="mlink" href="#mensajes">Mensajes${unreadAll(u)?` <span class="dot">${unreadAll(u)}</span>`:''}</a><a class="btn red" href="#${home(u)}">Mi panel</a><button class="btn ghost" type="button" id="out">Salir</button>`
+  :`<a class="btn ghost opt" href="#registro-vendedor">Vender en Syndes</a><a class="btn ghost" href="#ingresar">Iniciar sesión</a><a class="btn red" href="#registro">Registrarse</a>`;
+  const o=$('out');if(o)o.addEventListener('click',logout);
+}
+
+/* ---------- panel comprador ---------- */
+function renderPC(u){
+  $('pcMsgN').innerHTML=unreadAll(u)?`<span class="dot">${unreadAll(u)}</span>`:'';
+  $('pcName').textContent='Hola, '+u.name.split(' ')[0];
+  $('pcCo').textContent=`${u.co} · ${u.country} · Miembro desde ${u.since}`;
+  const mine=R.filter(r=>r.buyer===u.id);
+  const qs=Q.filter(q=>mine.some(r=>r.id===q.rfq));
+  $('pcK').innerHTML=`<div class="kpi"><b>${mine.length}</b><span>Solicitudes y consultas</span></div><div class="kpi hot"><b>${qs.filter(q=>q.status!=='aceptada').length}</b><span>Cotizaciones por revisar</span></div><div class="kpi"><b>${qs.filter(q=>q.status==='aceptada').length}</b><span>Ofertas aceptadas</span></div>`;
+  $('pcList').innerHTML=mine.length?mine.map(r=>{
+    const rq=Q.filter(q=>q.rfq===r.id).sort((a,b)=>a.price-b.price);
+    return `<div class="box"><div class="head" style="align-items:start"><div><h3>${esc(r.prod)}</h3><p class="meta" style="margin-top:4px">${esc(r.qty)} ${esc(r.unit)} · ${esc(catName(r.cat))} · destino ${esc(r.dest)} · ${esc(r.type)} · ${esc(r.when)}</p></div><button class="link" data-delr="${esc(r.id)}">Eliminar</button></div>
+    ${rq.length?rq.map((q,i)=>`<div class="quote"><div><b>US$ ${fmt(q.price)}</b> / ${esc(unit1(r.unit))}${i===0&&rq.length>1?' <span class="ok">· mejor precio</span>':''}<br>${esc(q.sellerCo)} · entrega en ${esc(q.days)} días${q.note?'<br><span class="meta">'+esc(q.note)+'</span>':''}</div><div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn sm ghost" data-chatq="${esc(q.id)}">Chatear${(()=>{const t=threadForQuote(q);const n=t?unread(u,t):0;return n?` <span class="dot">${n}</span>`:''})()}</button>${q.status==='aceptada'?`<span class="ok">${CHECK} Aceptada</span>`:`<button class="btn sm red" data-acc="${esc(q.id)}">Aceptar oferta</button>`}</div></div>`).join(''):'<p class="meta">Esperando cotizaciones de vendedores de la categoría.</p>'}
+    </div>`}).join(''):`<div class="empty">Aún no tienes solicitudes. <a href="#cotizar">Publica la primera</a> o contacta a un proveedor desde el catálogo.</div>`;
+  const cats=[...new Set(mine.map(r=>r.cat))];
+  const rec=allP().filter(p=>!cats.length||cats.includes(p.cat)).slice(0,5);
+  $('pcRec').innerHTML=rec.map(p=>`<div class="prow">${ICON[p.cat]||''}<div><b style="font-size:15px">${esc(p.name)}</b><br><span class="meta">US$ ${fmt(p.lo)} – ${fmt(p.hi)} / ${esc(unit1(p.u))} · ${esc(p.sup)}</span></div><button class="btn sm ghost" data-see="${esc(p.sup)}">Ver</button></div>`).join('');
+}
+$('pcList').addEventListener('click',e=>{
+  const a=e.target.closest('[data-acc]'),d=e.target.closest('[data-delr]');
+  const cq=e.target.closest('[data-chatq]');
+  if(cq){const q=Q.find(x=>x.id===cq.dataset.chatq);if(q)openChat(threadForQuote(q,true));return}
+  if(a){const q=Q.find(x=>x.id===a.dataset.acc);if(q){acceptQuote(q);toast('Oferta aceptada. El vendedor verá la confirmación en su panel.');renderPC(me())}}
+  if(d){R=R.filter(r=>r.id!==d.dataset.delr);Q=Q.filter(q=>q.rfq!==d.dataset.delr);store('syndes-rfq',R);store('syndes-quotes',Q);renderPC(me())}
+});
+$('pcRec').addEventListener('click',e=>{const b=e.target.closest('[data-see]');if(b){location.hash='productos';showVitrina(b.dataset.see)}});
+
+/* ---------- panel vendedor ---------- */
+function renderPV(u){
+  $('pvMsgN').innerHTML=unreadAll(u)?`<span class="dot">${unreadAll(u)}</span>`:'';
+  $('pvName').textContent=u.co;
+  $('pvCo').textContent=`${u.name} · ${u.country} · ${catName(u.cat)} · ${u.tax?'Registro '+u.tax+' en revisión':'Verificación pendiente'}`;
+  const mine=SP.filter(p=>p.owner===u.id);
+  const inbox=R.filter(r=>r.cat===u.cat&&r.buyer!==u.id).concat(SAMPLE_RFQ.filter(r=>r.cat===u.cat));
+  const sent=Q.filter(q=>q.seller===u.id);
+  $('pvK').innerHTML=`<div class="kpi"><b>${mine.length}</b><span>Productos publicados</span></div><div class="kpi hot"><b>${inbox.filter(r=>!sent.some(q=>q.rfq===r.id)).length}</b><span>Solicitudes por cotizar</span></div><div class="kpi"><b>${sent.length}</b><span>Cotizaciones enviadas · ${sent.filter(q=>q.status==='aceptada').length} aceptadas</span></div>`;
+  $('pvCat').textContent=`Solicitudes de la categoría ${catName(u.cat)}. Las marcadas “ejemplo” son de muestra.`;
+  $('pvInbox').innerHTML=inbox.length?inbox.map(r=>{
+    const q=sent.find(x=>x.rfq===r.id);
+    return `<div class="box"><div><h3>${esc(r.prod)}</h3><p class="meta" style="margin-top:4px">${esc(r.qty)} ${esc(r.unit)} · destino ${esc(r.dest)} · ${esc(r.co)} · ${esc(r.when)}</p>${r.det?`<p style="font-size:15px;margin-top:6px">${esc(r.det)}</p>`:''}</div>
+    ${q?`<div class="quote"><div>Tu oferta: <b>US$ ${fmt(q.price)}</b> / ${esc(unit1(r.unit))} · ${esc(q.days)} días</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${q.status==='aceptada'?`<span class="ok">${CHECK} Aceptada</span>`:'<span class="meta">Esperando respuesta</span>'}<button class="btn sm" type="button" data-chatr="${esc(r.id)}">Abrir chat${(()=>{const t=T.find(x=>x.rfq===r.id&&x.seller===u.id);const n=t?unread(u,t):0;return n?` <span class="dot">${n}</span>`:''})()}</button></div></div>`
+    :`<form class="qf" data-rfq="${esc(r.id)}"><label>Precio US$ por ${esc(unit1(r.unit))}<input name="price" type="number" step="0.01" min="0.01" required></label><label>Entrega (días)<input name="days" type="number" min="1" required value="30"></label><label class="full">Nota para el comprador<input name="note" placeholder="Incoterm, certificaciones, condiciones de pago…"></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm red" type="submit">Enviar cotización</button><button class="btn sm ghost" type="button" data-chatr="${esc(r.id)}">Preguntar al comprador</button></div></form>`}
+    </div>`}).join(''):'<div class="empty">No hay solicitudes en tu categoría por ahora.</div>';
+  $('v_cat').value=$('v_cat').dataset.touched?$('v_cat').value:u.cat;
+  $('pvProds').innerHTML=mine.length?mine.map(p=>`<div class="prow">${ICON[p.cat]||''}<div><b style="font-size:15px">${esc(p.name)}</b><br><span class="meta">US$ ${fmt(p.lo)} – ${fmt(p.hi)} / ${esc(unit1(p.u))} · mínimo ${fmt(p.moq)} ${esc(p.u)}</span></div><button class="link" data-delp="${esc(p.id)}">Eliminar</button></div>`).join(''):'<p class="meta" style="margin-top:8px">Aún no publicas productos. Los que publiques aparecen en el catálogo con la etiqueta “Nuevo”.</p>';
+}
+$('v_cat').addEventListener('change',()=>{$('v_cat').dataset.touched=1});
+$('pvInbox').addEventListener('click',e=>{const b=e.target.closest('[data-chatr]');if(!b)return;const u=me(),r=findRfq(b.dataset.chatr);if(!u||!r)return;
+  openChat(getThread({buyer:r.buyer||'sample:'+r.id,buyerCo:r.co,seller:u.id,sellerCo:u.co,subject:r.prod,rfq:r.id}))});
+$('pvInbox').addEventListener('submit',e=>{const f=e.target.closest('[data-rfq]');if(!f)return;e.preventDefault();
+  const u=me();if(!u)return;
+  const q={id:uid(),rfq:f.dataset.rfq,seller:u.id,sellerCo:u.co,price:+f.price.value,days:f.days.value,note:f.note.value,when:today(),status:'enviada'};
+  Q.push(q);store('syndes-quotes',Q);
+  const r=findRfq(q.rfq),t=threadForQuote(q,true);
+  post(t,'s',`Cotización: US$ ${fmt(q.price)} por ${unit1(r?r.unit:'unidad')}, entrega en ${q.days} días.${q.note?' '+q.note:''}`,{kind:'quote',q:q.id});
+  autoReply(t,'s','precio');
+  toast('Cotización enviada. Puedes seguir la conversación en el chat.');renderPV(u);
+});
+$('fProd').addEventListener('submit',e=>{e.preventDefault();
+  const u=me();if(!u)return;
+  let lo=+$('v_lo').value,hi=+$('v_hi').value;if(hi<lo)[lo,hi]=[hi,lo];
+  SP.unshift({id:'u'+uid(),name:$('v_name').value.trim(),cat:$('v_cat').value,c:u.country,sup:u.co,lo,hi,u:$('v_unit').value,moq:+$('v_moq').value,ver:false,yrs:0,owner:u.id});
+  store('syndes-prods',SP);$('fProd').reset();delete $('v_cat').dataset.touched;
+  toast('Producto publicado en el catálogo de Syndes.');renderPV(u);refreshSite();
+});
+$('pvProds').addEventListener('click',e=>{const b=e.target.closest('[data-delp]');if(!b)return;SP=SP.filter(p=>p.id!==b.dataset.delp);store('syndes-prods',SP);renderPV(me());refreshSite()});
+$('pvShop').addEventListener('click',()=>{const u=me();if(u){location.hash='productos';showVitrina(u.co)}});
+
+/* ---------- chat ---------- */
+const now=()=>Date.now();
+const saveChat=()=>{store('syndes-threads',T);store('syndes-msgs',M)};
+const findRfq=id=>R.find(r=>r.id===id)||SAMPLE_RFQ.find(r=>r.id===id);
+const skey=x=>x.seller||'sup:'+x.sellerCo;
+function side(t,u){return t.buyer===u.id?'b':'s'}
+function lastMsg(id){let l=null;for(const m of M)if(m.t===id&&(!l||m.at>=l.at))l=m;return l}
+function unread(u,t){const s=side(t,u),r=t['r'+s]||0;return M.filter(m=>m.t===t.id&&m.from!==s&&m.from!=='x'&&m.at>r).length}
+const mine=u=>T.filter(t=>t.buyer===u.id||t.seller===u.id);
+function unreadAll(u){return u?mine(u).reduce((a,t)=>a+unread(u,t),0):0}
+function getThread(o){
+  let t=T.find(x=>x.buyer===o.buyer&&skey(x)===skey(o)&&(x.rfq||'')===(o.rfq||'')&&(x.prod||'')===(o.prod||''));
+  if(!t){t={id:uid(),at:now(),...o};T.push(t);saveChat()}
+  return t;
+}
+function threadForQuote(q,create){
+  const r=findRfq(q.rfq);
+  let t=T.find(x=>x.rfq===q.rfq&&x.seller===q.seller);
+  if(!t&&create&&r)t=getThread({buyer:r.buyer||'sample:'+r.id,buyerCo:r.co,seller:q.seller,sellerCo:q.sellerCo,subject:r.prod,rfq:r.id});
+  return t;
+}
+function post(t,from,text,extra){M.push({id:uid(),t:t.id,from,text,at:now(),...(extra||{})});if(from!=='x')t['r'+from]=now();saveChat()}
+function acceptQuote(q){
+  q.status='aceptada';store('syndes-quotes',Q);
+  const t=threadForQuote(q,true);if(t)post(t,'x',`El comprador aceptó la cotización de US$ ${fmt(q.price)}.`);
+}
+const typing={};
+function canned(who,text){
+  const n=norm(text);
+  if(who==='s'){
+    if(/muestra/.test(n))return 'Sí, podemos enviar una muestra sin costo; el envío corre por cuenta del comprador. ¿A qué dirección la enviamos?';
+    if(/plazo|entrega|dias|cuando/.test(n))return 'Para ese volumen el plazo es de 25 a 30 días desde la confirmación del pedido, FOB puerto de salida.';
+    if(/pago|custodia|credito/.test(n))return 'Aceptamos el pago en custodia de Syndes: 30% al confirmar y 70% contra documentos de embarque.';
+    if(/precio|descuento|rebaja/.test(n))return 'Para pedidos que dupliquen el mínimo podemos mejorar el precio en un 5%. ¿Qué volumen anual manejan?';
+    if(/certific|organic|ficha/.test(n))return 'Contamos con certificación y análisis de laboratorio por lote. Le compartimos la ficha técnica en este chat.';
+    return 'Gracias por escribirnos. Ya revisamos su consulta: tenemos disponibilidad. ¿Podría confirmar la cantidad y el puerto de destino?';
+  }
+  if(/precio|cotiz|us\$/.test(n))return 'Gracias por la oferta. ¿El precio incluye embalaje de exportación? Si es así, podríamos avanzar.';
+  if(/muestra/.test(n))return 'Sí, nos interesa recibir una muestra antes de confirmar el pedido.';
+  return 'Recibido, lo revisamos con el equipo de compras y le respondemos esta semana.';
+}
+function autoReply(t,from,text){
+  const other=from==='b'?'s':'b';
+  const fake=other==='s'?!t.seller:String(t.buyer).startsWith('sample:');
+  if(!fake)return;
+  typing[t.id]=1;if(openT===t.id)renderChat();
+  setTimeout(()=>{delete typing[t.id];M.push({id:uid(),t:t.id,from:other,text:canned(other,text),at:now(),auto:1});saveChat();if(location.hash==='#mensajes')renderChat();renderAcct()},1500);
+}
+const hm=ts=>{const d=new Date(ts),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('es',{day:'numeric',month:'short'})};
+const dayLabel=ts=>{const d=new Date(ts),n=new Date();if(d.toDateString()===n.toDateString())return 'Hoy';return d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})};
+let openT=null;
+function openChat(t){if(!t)return;openT=t.id;if(location.hash==='#mensajes')renderChat();else location.hash='mensajes'}
+const QUICK={b:['¿Pueden enviar una muestra?','¿Cuál es el plazo de entrega?','¿Aceptan pago en custodia?','¿Hay descuento por volumen?'],s:['Podemos enviar una muestra sin costo.','Le comparto la ficha técnica.','El precio es FOB puerto de salida.','¿Qué volumen anual manejan?']};
+function renderChat(){
+  const u=me();if(!u)return;
+  const list=mine(u).map(t=>({t,last:lastMsg(t.id)})).sort((a,b)=>(b.last?b.last.at:b.t.at)-(a.last?a.last.at:a.t.at));
+  if(openT&&!T.some(t=>t.id===openT))openT=null;
+  $('pmSub').textContent=u.role==='v'?`Conversaciones con compradores · ${u.co}`:`Conversaciones con proveedores · ${u.co}`;
+  $('pmBack').href='#'+home(u);
+  $('tl').innerHTML=list.length?list.map(({t,last})=>{const s=side(t,u),other=s==='b'?t.sellerCo:t.buyerCo,n=t.id===openT?0:unread(u,t);
+    const snip=last?(last.from===s?'Tú: ':'')+(last.kind==='quote'?'Cotización enviada':last.text):'Sin mensajes';
+    return `<button class="ti" data-t="${esc(t.id)}" aria-current="${t.id===openT}"><div class="av">${initials(other)}</div><div><b>${esc(other)}</b><span class="sn">${esc(t.subject)}</span><span class="sn">${esc(snip)}</span></div><div style="display:grid;justify-items:end;gap:4px"><span class="meta">${last?hm(last.at):''}</span>${n?`<span class="dot">${n}</span>`:''}</div></button>`}).join('')
+    :`<div style="padding:18px" class="meta">Aún no tienes conversaciones. ${u.role==='v'?'Abre un chat desde una solicitud de tu panel.':'Escribe a un proveedor desde el catálogo o desde una cotización.'}</div>`;
+  const t=T.find(x=>x.id===openT);
+  $('chat').classList.toggle('open',!!t);
+  $('cform').hidden=!t;
+  if(!t){$('ch').innerHTML='';$('ch').hidden=true;$('msgs').innerHTML='<div class="cempty"><div><h3 style="font-size:22px;color:var(--ink)">Elige una conversación</h3><p style="margin-top:8px">Aquí verás los mensajes y cotizaciones con tus contactos.</p></div></div>';return}
+  $('ch').hidden=false;
+  const s=side(t,u),other=s==='b'?t.sellerCo:t.buyerCo,r=t.rfq?findRfq(t.rfq):null;
+  if(unread(u,t)){t['r'+s]=now();saveChat();renderAcct()}
+  $('ch').innerHTML=`<button class="back" type="button" id="cBack" aria-label="Volver a conversaciones">‹</button><div class="av">${initials(other)}</div><div style="flex:1"><b style="font-size:16px">${esc(other)}</b><span class="sn">${esc(t.subject)}${r?` · ${esc(r.qty)} ${esc(r.unit)}`:''}${(s==='b'?!t.seller:String(t.buyer).startsWith('sample:'))?' · cuenta de ejemplo':''}</span></div>`;
+  let prev='';
+  const html=M.filter(m=>m.t===t.id).sort((a,b)=>a.at-b.at).map(m=>{
+    const dl=dayLabel(m.at),d=dl!==prev?`<div class="day">${esc(dl)}</div>`:'';prev=dl;
+    const tm=new Date(m.at).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+    if(m.from==='x')return d+`<div class="m sys">${esc(m.text)}</div>`;
+    const meCls=m.from===s?' me':'';
+    if(m.kind==='quote'){const q=Q.find(x=>x.id===m.q);
+      return d+`<div class="m q"><span class="meta">Cotización formal</span><b class="big">US$ ${q?fmt(q.price):''}</b>${q?`por ${esc(unit1(r?r.unit:'unidad'))} · entrega en ${esc(q.days)} días${q.note?'<br>'+esc(q.note):''}`:esc(m.text)}${q&&s==='b'?(q.status==='aceptada'?`<div class="ok" style="margin-top:8px">${CHECK} Aceptada</div>`:`<br><button class="btn sm red" type="button" data-accm="${esc(q.id)}">Aceptar oferta</button>`):(q&&q.status==='aceptada'?`<div class="ok" style="margin-top:8px">${CHECK} Aceptada por el comprador</div>`:'')}<time>${tm}</time></div>`}
+    return d+`<div class="m${meCls}">${esc(m.text)}<time>${tm}${m.auto?' · respuesta automática de ejemplo':''}</time></div>`;
+  }).join('');
+  $('msgs').innerHTML=(html||'<div class="m sys">Inicia la conversación.</div>')+(typing[t.id]?`<div class="typing">${esc(other)} está escribiendo…</div>`:'');
+  $('msgs').scrollTop=$('msgs').scrollHeight;
+  $('quick').innerHTML=QUICK[s].map(x=>`<button type="button">${esc(x)}</button>`).join('');
+}
+function sendMsg(text){
+  const u=me(),t=T.find(x=>x.id===openT);text=text.trim();if(!u||!t||!text)return;
+  const s=side(t,u);post(t,s,text);autoReply(t,s,text);$('c_text').value='';renderChat();
+}
+$('cform').addEventListener('submit',e=>{e.preventDefault();sendMsg($('c_text').value)});
+$('c_text').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendMsg($('c_text').value)}});
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sendMsg(b.textContent)});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){openT=b.dataset.t;renderChat();$('c_text').focus({preventScroll:true})}});
+$('ch').addEventListener('click',e=>{if(e.target.closest('#cBack')){openT=null;renderChat()}});
+$('msgs').addEventListener('click',e=>{const b=e.target.closest('[data-accm]');if(!b)return;const q=Q.find(x=>x.id===b.dataset.accm);if(q){acceptQuote(q);toast('Oferta aceptada.');renderChat()}});
+addEventListener('storage',e=>{
+  if(!e.key||!e.key.startsWith('syndes-')||e.key==='syndes-session')return;
+  U=load('syndes-users',[]);SP=load('syndes-prods',[]);R=load('syndes-rfq',[]);Q=load('syndes-quotes',[]);T=load('syndes-threads',[]);M=load('syndes-msgs',[]);
+  const h=location.hash.slice(1),u=me();renderAcct();
+  if(!u)return;
+  if(h==='mensajes')renderChat();else if(h==='comprador'&&u.role==='c')renderPC(u);else if(h==='vendedor'&&u.role==='v')renderPV(u);
+});
+
+/* ---------- rutas ---------- */
+const VIEWS=['site','auth','pc','pv','pm'];
+function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v)}
+function go(id){const el=$(id);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)),u=me();
+  renderAcct();
+  if(h==='ingresar'||h==='registro'||h==='registro-vendedor'){
+    if(u){location.hash=home(u);return}
+    show('auth');setTab(h==='ingresar'?'login':'reg');
+    if(h!=='ingresar')setRole(h==='registro-vendedor'?'v':'c');
+    scrollTo(0,0);return;
+  }
+  if(h==='comprador'||h==='vendedor'){
+    if(!u){pending=h;location.hash='ingresar';return}
+    if(home(u)!==h){location.hash=home(u);return}
+    if(h==='comprador'){renderPC(u);show('pc')}else{renderPV(u);show('pv')}
+    scrollTo(0,0);return;
+  }
+  if(h==='mensajes'){
+    if(!u){location.hash='ingresar';return}
+    show('pm');renderChat();scrollTo(0,0);return;
+  }
+  show('site');refreshSite();
+  if(h&&$(h))go(h);
+}
+addEventListener('hashchange',route);
+
+addEventListener('claude:export',e=>e.detail.setRows('#grid',allP().map(p=>({Producto:p.name,Categoría:catName(p.cat),País:p.c,Proveedor:p.sup,'Precio US$':`${p.lo} – ${p.hi} / ${p.u}`,'Pedido mínimo':`${p.moq} ${p.u}`,Verificado:p.ver?'Sí':'No'}))));
+
+renderSups();syncRole();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#rfq input,#rfq textarea,#rfq select,#q,#fReg input,#fReg select,#l_mail,#fProd input,#fProd select,#c_text').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
